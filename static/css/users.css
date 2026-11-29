@@ -1,0 +1,133 @@
+:root {
+  --navy: #0B162A;
+  --orange: #E64100;
+  --white: #FFFFFF;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --light: #f9fafb;
+}
+
+/* Page layout */
+.users-page {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.page-title {
+  color: var(--navy);
+}
+
+.page-sub {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+/* Sign up choice cards */
+.sign-up-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.sign-up-card {
+  display: block;
+  padding: 2rem;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--navy);
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.sign-up-card:hover {
+  border-top-color: var(--orange);
+  box-shadow: 0 6px 16px rgba(11, 22, 42, 0.12);
+}
+
+.sign-up-card h3 {
+  margin: 0.5rem;
+  color: var(--navy);
+}
+
+.sign-up-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Employee table */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.users-table th,
+.users-table td {
+  padding: 0.5rem 0.5rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.users-table thead tr:first-child th {
+  background: var(--navy);
+  color: var(--white);
+  border-bottom: none;
+}
+
+.users-table thead tr:last-child th {
+  background: var(--light);
+  color: var(--navy);
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.users-table tbody tr:hover {
+  background: var(--light);
+}
+
+.users-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.users-table th small {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* First & Last name columns */
+.users-table td:nth-child(1),
+.users-table td:nth-child(2) {
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.users-table input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--orange);
+  cursor: pointer;
+}
+
+/* Save button & messages */
+.save-btn {
+  margin-top: 1.5rem;
+}
+
+.not-found {
+  color: var(--muted);
+}
+
+.errorlist {
+  list-style: none;
+  padding: 0;
+  margin: auto;
+  color: #b91c1c;
+}

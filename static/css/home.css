@@ -11,7 +11,7 @@
 * { box-sizing: border-box; }
 
 body {
-  margin: 0;
+  margin: none;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: var(--navy);
   background: var(--white);
@@ -20,23 +20,23 @@ body {
 
 main {
   max-width: 1000px;
-  margin: 0 auto;
+  margin: 2rem auto;
   padding: 0 1.5rem 4rem;
 }
 
 /* Buttons */
 .btn {
   display: inline-block;
-  padding: 0.8rem 1.8rem;
-  border: 2px solid transparent;
-  border-radius: 999px;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 10px;
+  padding : 12px 20px;
   font-family: inherit;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.5s, color 0.5s, border-color 0.5s, transform 0.5s;
+  transition: background 0.5s, color 0.5s;
 }
-.btn:hover { transform: translateY(-2px); }
 
 .btn-primary {
   background: var(--orange);
@@ -61,8 +61,8 @@ main {
 }
 
 .btn-small {
-  font-size: 0.9rem;
-  padding: 0.45rem 1.1rem;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
 }
 
 /* Header */
@@ -73,8 +73,8 @@ main {
 }
 .site-nav {
   max-width: 1000px;
-  margin: 0 auto;
-  padding: 0.9rem 1.5rem;
+  margin: .5rem auto;
+  padding: 1rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -84,15 +84,15 @@ main {
 .nav-left, .nav-right {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.5rem;
   flex-wrap: wrap;
 }
 .nav-brand {
   font-weight: 800;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   color: var(--orange);
   text-decoration: none;
-  margin-right: 0.5rem;
+  margin-right: 2rem;
 }
 .nav-link {
   color: var(--navy);
@@ -121,32 +121,33 @@ a.nav-link:hover {
   color: var(--navy);
 }
 .nav-right form {
-  margin: 0;
+  margin: auto;
 }
 
 /* Logged-out banner */
 .user {
   text-align: center;
   padding: 3.5rem 1.5rem 3rem;
-  margin: 0 -1.5rem;
+  margin: 2rem;
   background: var(--navy);
   color: var(--white);
 }
 .user h1 {
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-size: 2.5rem;
   line-height: 1.15;
-  margin: 0 0 1rem;
+  margin: 2rem;
   color: var(--white);
 }
 .user-sub {
   max-width: 600px;
-  margin: 0 auto 2rem;
+  margin: auto;
   font-size: 1rem;
   color: var(--white);
 }
 .user-actions {
   display: flex;
-  gap: 1rem;
+  gap: 2rem;
+  margin-top: 2rem;
   justify-content: center;
   flex-wrap: wrap;
 }
@@ -156,7 +157,7 @@ a.nav-link:hover {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 1rem;
-  margin: 2rem 0 3rem;
+  margin: 2rem ;
 }
 .feature {
   background: var(--white);
@@ -172,17 +173,20 @@ a.nav-link:hover {
   margin: 0 0.5rem 0.5rem;
   color: var(--muted);
 }
+
 a.feature-link {
   display: block;
   text-decoration: none;
   color: inherit;
   transition: border-top-color 0.3s, box-shadow 0.3s, transform 0.3s;
 }
+
 a.feature-link:hover {
   border-top-color: var(--orange);
   box-shadow: 0 6px 16px rgba(11, 22, 42, 0.12);
   transform: translateY(-2px);
 }
+
 .feature.disabled {
   opacity: 0.5;
   border-top-color: var(--border);
@@ -190,12 +194,12 @@ a.feature-link:hover {
 
 /* Dashboard when logged in */
 .dashboard-intro {
-  padding: 3rem 0 0.5rem;
+  padding: 0.5rem;
 }
 .dashboard-intro h1 {
-  margin: 0 0 0.25rem;
+  margin: 2rem;
 }
 .dashboard-intro .user-sub {
-  margin: 0;
+  margin: 2rem;
   color: var(--muted);
  }
