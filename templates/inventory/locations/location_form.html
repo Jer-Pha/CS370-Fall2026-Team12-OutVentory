@@ -1,18 +1,23 @@
 {% extends 'base.html' %}
 
 {% block content %}
+<div class="location-page">
   <h2>{{ page_title }}</h2>
 
-  <form method="post">
+  <form method="post" class="location-form">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit">Submit</button>
-    <a href="{% url 'location_list' %}">Cancel</a>
+
+    <div class="location-action">
+      <button type="submit" class="btn btn-primary">Submit</button>
+      <a href="{% url 'location_list' %}">Cancel</a>
+    </div>
   </form>
 
   {% if object.pk %}
-    <p>
-      <a href="{% url 'location_delete' object.pk %}" style="color: red;">Delete</a>
+    <p class="location-add">
+      <a class="location-link delete-action" href="{% url 'location_delete' object.pk %}">Delete</a>
     </p>
   {% endif %}
+</div>
 {% endblock %}
