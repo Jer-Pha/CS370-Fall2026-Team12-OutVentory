@@ -1,55 +1,54 @@
 {% extends 'base.html' %}
 
 {% block content %}
-  <h2>{{ page_title }}</h2>
+  <div class="order-page">
+    <h2>{{ page_title }}</h2>
 
-  <p>
-    <strong>Status:</strong> {{ order.get_status_display }}<br />
-  </p>
+    <p class="order-info">
+      <strong> Status:</strong> {{ order.get_status_display }}
+    </p>
 
-  {% if order_items %}
-    <table border="1">
-      <thead>
-        <tr>
-          <th>Item</th>
-          <th>Total Quantity</th>
-          <th>Picked Quantity</th>
-          <th colspan="3">Pick Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for order_item in order_items %}
-          <tr>
-            <td>{{ order_item.item.name }}</td>
-            <td>{{ order_item.quantity_total }}</td>
-            <td>{{ order_item.quantity_picked }}</td>
-            <td>{{ order_item.updated_by.profile.name_short }}</td>
-            <td>
-              {% if order_item.quantity_picked != 0 %}
-                {{ order_item.updated_at|date:'Y-m-d H:i' }}
-              {% endif %}
-            </td>
-            <td>
-              {% if order_item.remaining_qty %}
-                <a href="{% url 'order_item_pick' order_pk=order.pk pk=order_item.pk %}">Pick</a>
-              {% endif %}
-            </td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  {% else %}
-    <p>No order items found.</p>
-  {% endif %}
+    {% if order_items %}
+      <div class="order-table-wrap">
+        <table class="order-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Total Quantity</th>
+              <th>Picked Quantity</th>
+              <th colspan="3">Pick Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order_item in order_items %}
+              <tr>
+                <td>{{ order_item.item.name }}</td>
+                <td>{{ order_item.quantity_total }}</td>
+                <td>{{ order_item.quantity_picked }}</td>
+                <td>{{ order_item.updated_by.profile.name_short }}</td>
+                <td>
+                  {% if order_item.quantity_picked != 0 %}
+                    {{ order_item.updated_at|date:'Y-m-d H:i' }}
+                  {% endif %}
+                </td>
+                <td>
+                  {% if order_item.remaining_qty %}
+                    <a href="{% url 'order_item_pick' order_pk=order.pk pk=order_item.pk %}">Pick</a>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="not-found">No Order found.</p>
+    {% endif %}
 
-  <p>
-    <a href="{% url 'order_list' %}">Return to Orders</a>
-  </p>
+    <a class="back-link" href="{% url 'order_list' %}">&larr; Return to Orders</a>
 
-  <!-- Pagination -->
-  {% if is_paginated %}
-    <nav>
-      <div>
+    {% if is_paginated %}
+      <nav class="pagination">
         {% if page_obj.has_previous %}
           <a href="?page=1">&laquo; First</a>
           <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
@@ -61,7 +60,7 @@
           <a href="?page={{ page_obj.next_page_number }}">Next</a>
           <a href="?page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>
         {% endif %}
-      </div>
-    </nav>
-  {% endif %}
+      </nav>
+    {% endif %}
+  </div>
 {% endblock %}

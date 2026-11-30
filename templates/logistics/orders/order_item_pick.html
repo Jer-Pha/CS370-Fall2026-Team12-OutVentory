@@ -1,20 +1,23 @@
 {% extends 'base.html' %}
 
 {% block content %}
-  <h2>{{ page_title }}</h2>
+  <div class="order-page">
+    <h2>{{ page_title }}</h2>
 
-  <p>
-    <strong>Order:</strong> {{ order.order_number }}<br />
-    <strong>Item:</strong> {{ object.item.name }}<br />
-    <strong>Quantity Needed:</strong> {{ object.remaining_qty }}
-  </p>
+    <p class="order-info">
+      <strong>Order:</strong> {{ order.order_number }}<br />
+      <strong>Item:</strong> {{ object.item.name }}<br />
+      <strong>Quantity Needed:</strong> {{ object.remaining_qty }}
+    </p>
 
-  <form method="post">
-    {% csrf_token %}
+    <form method="post" class="order-form">
+      {% csrf_token %}
+      {{ form.as_p }}
 
-    {{ form.as_p }}
-
-    <button type="submit">Confirm Pick</button>
-    <a href="{% url 'order_item_list' order_pk=order.id %}">Cancel</a>
-  </form>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-main">Confirm Pick</button>
+        <a class="cancel-link" href="{% url 'order_item_list' order_pk=order.id %}">Cancel</a>
+      </div>
+    </form>
+  </div>
 {% endblock %}
