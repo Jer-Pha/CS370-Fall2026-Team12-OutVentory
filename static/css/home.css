@@ -203,13 +203,3 @@ a.feature-link:hover {
   margin: 2rem;
   color: var(--muted);
  }
-
-table {
-  width: 100%;
-  table-layout: fixed;
-}
-
-table:has(.action-section) th:last-child,
-table:has(.action-section) td:last-child {
-  width: 180px !important;
-}
