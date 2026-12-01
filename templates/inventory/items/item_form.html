@@ -1,18 +1,23 @@
 {% extends 'base.html' %}
 
 {% block content %}
-  <h2>{{ page_title }}</h2>
+  <div class="item-page">
+    <h2>{{ page_title }}</h2>
 
-  <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Submit</button>
-    <a href="{% url 'item_list' %}">Cancel</a>
-  </form>
+    <form method="post" class="item-form">
+      {% csrf_token %}
+      {{ form.as_p }}
 
-  {% if object.pk %}
-    <p>
-      <a href="{% url 'item_delete' object.pk %}" style="color: red;">Delete</a>
-    </p>
-  {% endif %}
+      <div class="item-actions">
+        <button type="submit" class="btn btn-main">Submit</button>
+        <a class="item-link" href="{% url 'item_list' %}">Cancel</a>
+      </div>
+    </form>
+
+    {% if object.pk %}
+      <p class="item-add">
+        <a class="item-link delete-link" href="{% url 'item_delete' object.pk %}">Delete this item</a>
+      </p>
+    {% endif %}
+  </div>
 {% endblock %}
