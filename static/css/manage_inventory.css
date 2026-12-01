@@ -1,0 +1,165 @@
+/* Page layout */
+.inventory-page {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.inventory-page h2 {
+  margin: 0 0 1rem;
+  color: var(--navy);
+}
+
+/* Info block (adjust page) */
+.inventory-info {
+  margin: 0 0 2rem;
+  padding: 1rem;
+  background: #f9fafb;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--navy);
+  border-radius: 6px;
+  line-height: 2;
+}
+
+/* Table */
+.inventory-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.inventory-table th,
+.inventory-table td {
+  padding: 0.5rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.inventory-table th {
+  background: var(--navy);
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.inventory-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.inventory-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.inventory-table .action-section {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* Links */
+.inventory-table a,
+.inventory-link {
+  color: var(--orange);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.inventory-table a:hover,
+.inventory-link:hover {
+  color: var(--orange-dark);
+  text-decoration: underline;
+}
+
+/* Line between Store and Pick */
+.inventory-table a + a {
+  margin-left: 1rem;
+  padding-left: 1rem;
+  border-left: 1px solid #d1d5db;
+}
+
+.inventory-add {
+  margin-top: 2rem;
+}
+
+.not-found {
+  color: var(--muted);
+}
+
+/* Form */
+.inventory-form {
+  max-width: 420px;
+}
+
+.inventory-form p {
+  margin: 0 0 1rem;
+}
+
+.inventory-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.inventory-form input:not([type="checkbox"]),
+.inventory-form select {
+  width: 100%;
+  padding: 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--white);
+}
+
+.inventory-form input:focus,
+.inventory-form select:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+.inventory-form .helptext {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.inventory-form .errorlist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: #b91c1c;
+}
+
+.inventory-actions {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+/* Pagination */
+.inventory-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+
+.inventory-pagination a {
+  color: var(--orange);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.inventory-pagination a:hover {
+  text-decoration: underline;
+}

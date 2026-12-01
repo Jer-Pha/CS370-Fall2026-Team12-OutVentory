@@ -1,14 +1,17 @@
 {% extends 'base.html' %}
 
 {% block content %}
-  <h2>{{ page_title }}</h2>
+  <div class="inventory-page">
+    <h2>{{ page_title }}</h2>
 
-  <form method="post">
-    {% csrf_token %}
+    <form method="post" class="inventory-form">
+      {% csrf_token %}
+      {{ form.as_p }}
 
-    {{ form.as_p }}
-
-    <button type="submit">Store Inventory</button>
-    <a href="{% url 'inventory_list' %}">Cancel</a>
-  </form>
+      <div class="inventory-actions">
+        <button type="submit" class="btn btn-main">Store Inventory</button>
+        <a class="inventory-link" href="{% url 'inventory_list' %}">Cancel</a>
+      </div>
+    </form>
+  </div>
 {% endblock %}

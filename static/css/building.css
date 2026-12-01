@@ -1,0 +1,195 @@
+/* Page layout */
+.building-page {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.building-page h2 {
+  margin: 0 0 1rem;
+  color: var(--navy);
+}
+
+.building-page h3 {
+  margin: 2rem 0 1rem;
+  color: var(--navy);
+}
+
+/* Table */
+.building-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.building-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.building-table th,
+.building-table td {
+  padding: 0.5rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.building-table th {
+  background: var(--navy);
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.building-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.building-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.building-table .action-section {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* Inventory list inside the delete page table */
+.building-table ul {
+  margin: 0;
+  padding-left: 1rem;
+}
+
+/* Links */
+.building-table a,
+.building-link {
+  color: var(--orange);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.building-table a:hover,
+.building-link:hover {
+  color: black;
+  text-decoration: underline;
+}
+
+/* Delete link: red, with a divider line */
+.building-table a.delete-link,
+.building-link.delete-link {
+  color: #b91c1c;
+}
+
+.building-table a.delete-link {
+  margin-left: 1rem;
+  padding-left: 1rem;
+  border-left: 1.5px solid black;
+}
+
+.building-table a.delete-link:hover,
+.building-link.delete-link:hover {
+  color: #7f1d1d;
+}
+
+.building-add {
+  margin-top: 1.5rem;
+}
+
+.building-empty {
+  color: var(--muted);
+}
+
+/* Form */
+.building-form {
+  max-width: 420px;
+}
+
+.building-form p {
+  margin: 0 0 1rem;
+}
+
+.building-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.building-form input:not([type="checkbox"]),
+.building-form select {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--white);
+}
+
+.building-form input:focus,
+.building-form select:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+.building-form .helptext {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.building-form .errorlist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: #b91c1c;
+}
+
+.building-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* Delete page */
+.building-warning,
+.building-safe {
+  padding: 1rem 1rem;
+  margin: 1rem 0;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+
+.building-warning {
+  background: #fffbeb;
+  border-left-color: #d97706;
+}
+
+.building-safe {
+  background: #ecfdf5;
+  border-left-color: #059669;
+}
+
+/* Pagination */
+.building-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+
+.building-pagination a {
+  color: var(--orange);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.building-pagination a:hover {
+  text-decoration: underline;
+}
