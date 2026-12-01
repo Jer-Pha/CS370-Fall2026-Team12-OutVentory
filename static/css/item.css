@@ -1,0 +1,188 @@
+/* Page layout */
+.item-page {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.item-page h2 {
+  margin: 0 0 1rem;
+  color: var(--navy);
+}
+
+.item-page h3 {
+  margin: 2rem 0 1rem;
+  color: var(--navy);
+}
+
+/* Table */
+.item-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.item-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.item-table th,
+.item-table td {
+  padding: 0.5rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.item-table th {
+  background: var(--navy);
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.item-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.item-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* .item-table .action-section {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+} */
+
+/* Links */
+.item-table a,
+.item-link {
+  color: var(--orange);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.item-table a:hover,
+.item-link:hover {
+  color: var(--orange-dark);
+  text-decoration: underline;
+}
+
+.item-table a.delete-link,
+.item-link.delete-link {
+  color: #b91c1c;
+}
+
+.item-table a.delete-link:hover,
+.item-link.delete-link:hover {
+  color: #7f1d1d;
+}
+
+/* Line between Edit and Delete */
+.item-table a.delete-link {
+  margin-left: 1rem;
+  padding-left: 1rem;
+  border-left: 1px solid #d1d5db;
+}
+
+.item-add {
+  margin-top: 2rem;
+}
+
+.not-found {
+  color: var(--muted);
+}
+
+/* Form */
+.item-form {
+  max-width: 420px;
+}
+
+.item-form p {
+  margin: 0 0 1rem;
+}
+
+.item-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.item-form input:not([type="checkbox"]),
+.item-form select {
+  width: 100%;
+  padding: 1rem 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--white);
+}
+
+.item-form input:focus,
+.item-form select:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+.item-form .helptext {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.item-form .errorlist {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: #b91c1c;
+}
+
+.item-actions {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 1em;
+}
+
+/* Delete page */
+.item-warning,
+.item-safe {
+  padding: 1rem 1rem;
+  margin: 1rem 0;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+
+.item-warning {
+  background: #fffbeb;
+  border-left-color: #d97706;
+}
+
+.item-safe {
+  background: #ecfdf5;
+  border-left-color: #059669;
+}
+
+/* Pagination */
+.item-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+
+.item-pagination a {
+  color: var(--orange);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.item-pagination a:hover {
+  text-decoration: underline;
+}

@@ -5,10 +5,19 @@
 {% endblock %}
 
 {% block content %}
-  <h2>Log In</h2>
-  <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Log In</button>
-  </form>
+  <div class="auth-page">
+    <div class="display">
+      <h2 class="title">Log In</h2>
+
+    <form method="post" class="auth-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-main auth-btn" >Log In</button>
+    </form>
+
+    <p class="auth-switch">
+      Don't have an account? <a href="{% url 'signup' %}">Sign up</a>
+    </p>
+    </div>
+  </div>
 {% endblock %}

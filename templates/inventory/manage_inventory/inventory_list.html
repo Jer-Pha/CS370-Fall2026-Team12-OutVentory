@@ -1,48 +1,48 @@
 {% extends 'base.html' %}
 
 {% block content %}
-  <h2>{{ page_title }}</h2>
+  <div class="inventory-page">
+    <h2>{{ page_title }}</h2>
 
-  {% if inventory_levels %}
-    <table border="1">
-      <thead>
-        <tr>
-          <th>Building</th>
-          <th>Location</th>
-          <th>Item</th>
-          <th>Quantity</th>
-          <th colspan="2">Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for inventory in inventory_levels %}
-          <tr>
-            <td>{{ inventory.location.building.name }}</td>
-            <td>{{ inventory.location.name }}</td>
-            <td>{{ inventory.item.name }}</td>
-            <td>{{ inventory.quantity }}</td>
-            <td>
-              <a href="{% url 'inventory_store' inventory.pk %}">Store</a>
-            </td>
-            <td>
-              <a href="{% url 'inventory_pick' inventory.pk %}">Pick</a>
-            </td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  {% else %}
-    <p>No inventory found.</p>
-  {% endif %}
+    {% if inventory_levels %}
+      <div class="inventory-table-wrap">
+        <table class="inventory-table">
+          <thead>
+            <tr>
+              <th>Building</th>
+              <th>Location</th>
+              <th>Item</th>
+              <th>Quantity</th>
+              <th>Actions</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for inventory in inventory_levels %}
+              <tr>
+                <td>{{ inventory.location.building.name }}</td>
+                <td>{{ inventory.location.name }}</td>
+                <td>{{ inventory.item.name }}</td>
+                <td>{{ inventory.quantity }}</td>
+                <td class="action-section">
+                  <a href="{% url 'inventory_store' inventory.pk %}">Store</a>
+                  <a href="{% url 'inventory_pick' inventory.pk %}">Pick</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="not-found">No inventory found.</p>
+    {% endif %}
 
-  <p>
-    <a href="{% url 'inventory_create' %}">Store New Inventory</a>
-  </p>
+    <p class="inventory-add">
+      <a class="btn btn-main" href="{% url 'inventory_create' %}">Store New Inventory</a>
+    </p>
 
-  <!-- Pagination -->
-  {% if is_paginated %}
-    <nav>
-      <div>
+    {% if is_paginated %}
+      <nav class="inventory-pagination">
         {% if page_obj.has_previous %}
           <a href="?page=1">&laquo; First</a>
           <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
@@ -54,7 +54,7 @@
           <a href="?page={{ page_obj.next_page_number }}">Next</a>
           <a href="?page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>
         {% endif %}
-      </div>
-    </nav>
-  {% endif %}
+      </nav>
+    {% endif %}
+  </div>
 {% endblock %}

@@ -1,41 +1,43 @@
 {% extends 'base.html' %}
 
 {% block content %}
-  <h2>{{ page_title }}</h2>
+  <div class="location-page">
+    <h2>{{ page_title }}</h2>
 
-  {% if locations %}
-    <table border="1">
-      <thead>
-        <tr>
-          <th>Building</th>
-          <th>Name</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for location in locations %}
-          <tr>
-            <td>{{ location.building.name }}</td>
-            <td>{{ location.name }}</td>
-            <td>
-              <a href="{% url 'location_update' location.pk %}">Edit</a>
-            </td>
-            <td>
-              <a href="{% url 'location_delete' location.pk %}">Delete</a>
-            </td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  {% endif %}
+    {% if locations %}
+      <div class="location-table-wrap">
+        <table class="location-table">
+          <thead>
+            <tr>
+              <th>Building</th>
+              <th>Name</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for location in locations %}
+              <tr>
+                <td>{{ location.building.name }}</td>
+                <td>{{ location.name }}</td>
+                <td class="action-section">
+                  <a href="{% url 'location_update' location.pk %}">Edit</a>
+                  <a class="delete-link" href="{% url 'location_delete' location.pk %}">Delete</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="location-empty">No locations found.</p>
+    {% endif %}
 
-  <p>
-    <a href="{% url 'location_create' %}">Add New Location</a>
-  </p>
+    <p class="location-add">
+      <a class="btn btn-main" href="{% url 'location_create' %}">Add New Location</a>
+    </p>
 
-  <!-- Pagination -->
-  {% if is_paginated %}
-    <nav>
-      <div>
+    {% if is_paginated %}
+      <nav class="location-pagination">
         {% if page_obj.has_previous %}
           <a href="?page=1">&laquo; First</a>
           <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
@@ -47,7 +49,7 @@
           <a href="?page={{ page_obj.next_page_number }}">Next</a>
           <a href="?page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>
         {% endif %}
-      </div>
-    </nav>
-  {% endif %}
+      </nav>
+    {% endif %}
+  </div>
 {% endblock %}

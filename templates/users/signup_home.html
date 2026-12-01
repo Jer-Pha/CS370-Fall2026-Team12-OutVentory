@@ -1,11 +1,19 @@
 {% extends 'base.html' %}
 
 {% block content %}
-  <h2>Sign Up</h2>
-  <p>
-    <a href="{% url 'signup_employee' %}">Employee Sign Up</a>
-  </p>
-  <p>
-    <a href="{% url 'signup_owner' %}">Owner Sign Up and Company Registration</a>
-  </p>
+  <div class="users-page">
+    <h2 class="page-title">Sign Up</h2>
+    <p class="page-sub">What's your role?</p>
+
+    <div class="sign-up-options">
+      <a class="sign-up-card" href="{% url 'signup_employee' %}">
+        <h3>I am an Employee</h3>
+      </a>
+
+      <a class="sign-up-card" href="{% url 'signup_owner' %}">
+        <h3>I am an Owner</h3>
+      </a>
+    </div>
+  </div>
+
 {% endblock %}

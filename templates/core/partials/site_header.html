@@ -1,36 +1,39 @@
-{% if not request.user.is_authenticated and request.path != '/' %}
-  <a href="{% url 'home' %}">Home</a>
-{% elif request.user.is_authenticated and request.path != '/inventory/' %}
-  <a href="{% url 'inventory_list' %}">Home</a>
-{% else %}
-  <a href="#">Home</a>
-{% endif %}
+<nav class="site-nav">
+  <div class="nav-left">
+    {% if not request.user.is_authenticated and request.path != '/' %}
+      <a class="nav-brand" href="{% url 'home' %}">OutVentory</a>
+    {% elif request.user.is_authenticated and request.path != '/inventory/' %}
+      <a class="nav-brand" href="{% url 'inventory_list' %}">OutVentory</a>
+    {% else %}
+      <a class="nav-brand" href="#">OutVentory</a>
+    {% endif %}
 
-{% if user.is_authenticated %}
-  <p>
-    {{ user.profile.name }}
-    <br />
-    {{ user.profile.company.name }}
-  </p>
+    {% if user.is_authenticated %}
+      <a class="nav-link" href="{% url 'inventory_list' %}">Inventory</a>
+      {% for tuple in request.user.profile.permission_tuples %}
+        <a class="nav-link" href="{% url tuple.0 %}">{{ tuple.1 }}</a>
+      {% endfor %}
+    {% endif %}
+  </div>
 
-  <p>
-    {% for tuple in request.user.profile.permission_tuples %}
-      <a href="{% url tuple.0 %}">{{ tuple.1 }}</a>
-      {% if not forloop.last %}
-        <span style="padding: 0 0.5rem">|</span>
+  <div class="nav-right">
+    {% if user.is_authenticated %}
+      <div class="nav-user">
+        <strong>{{ user.profile.name|default:user.username }}</strong>
+        {% if user.profile.company %}
+          <span>{{ user.profile.company.name }}</span>
+        {% endif %}
+      </div>
+
+      <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary btn-small">Log Out</button>
+      </form>
+    {% else %}
+      {% if request.path != '/login/' and 'signup' not in request.path %}
+        <a class="nav-link" href="{% url 'login' %}">Log In</a>
+        <a class="btn btn-primary btn-small" href="{% url 'signup' %}">Sign Up</a>
       {% endif %}
-    {% endfor %}
-  </p>
-  <form action="{% url 'logout' %}" method="post">
-    {% csrf_token %}
-    <button type="submit">Log Out</button>
-  </form>
-{% else %}
-  {% if request.path != '/login/' and 'signup' not in request.path %}
-    <p>
-      <a href="{% url 'login' %}">Log In</a>
-      <span style="padding: 0 0.5rem">|</span>
-      <a href="{% url 'signup' %}">Sign Up</a>
-    </p>
-  {% endif %}
-{% endif %}
+    {% endif %}
+  </div>
+</nav>
