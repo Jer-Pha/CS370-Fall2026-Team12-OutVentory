@@ -9,15 +9,15 @@
     <div class="display">
       <h2 class="title">Log In</h2>
 
-    <form method="post" class="auth-form">
-      {% csrf_token %}
-      {{ form.as_p }}
-      <button type="submit" class="btn btn-main auth-btn" >Log In</button>
-    </form>
+      <form method="post" class="auth-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary auth-btn">Log In</button>
+      </form>
 
-    <p class="auth-switch">
-      Don't have an account? <a href="{% url 'signup' %}">Sign up</a>
-    </p>
+      <p class="auth-switch">
+        Don't have an account? <a href="{% url 'signup' %}">Sign up</a>
+      </p>
     </div>
   </div>
 {% endblock %}
