@@ -88,12 +88,17 @@ main {
   flex-wrap: wrap;
 }
 .nav-brand {
-  font-weight: 800;
-  font-size: 1.5rem;
-  color: var(--orange);
-  text-decoration: none;
-  margin-right: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
+
+.nav-logo {
+  height: 60px;
+  width: auto;
+  display: block;
+}
+
 .nav-link {
   color: var(--navy);
   text-decoration: none;

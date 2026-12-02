@@ -1,11 +1,18 @@
+{% load static %}
 <nav class="site-nav">
   <div class="nav-left">
     {% if not request.user.is_authenticated and request.path != '/' %}
-      <a class="nav-brand" href="{% url 'home' %}">OutVentory</a>
+      <a class="nav-brand" href="{% url 'home' %}">
+        <img class="nav-logo" src="{% static 'images/logo.png' %}" alt="OutVentory logo">
+      </a>
     {% elif request.user.is_authenticated and request.path != '/inventory/' %}
-      <a class="nav-brand" href="{% url 'inventory_list' %}">OutVentory</a>
+      <a class="nav-brand" href="{% url 'inventory_list' %}">
+        <img class="nav-logo" src="{% static 'images/logo.png' %}" alt="OutVentory logo">
+      </a>
     {% else %}
-      <a class="nav-brand" href="#">OutVentory</a>
+      <a class="nav-brand" href="#">
+        <img class="nav-logo" src="{% static 'images/logo.png' %}" alt="OutVentory logo">
+      </a>
     {% endif %}
 
     {% if user.is_authenticated %}
