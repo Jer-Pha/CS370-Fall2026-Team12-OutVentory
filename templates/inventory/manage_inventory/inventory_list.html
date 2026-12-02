@@ -13,7 +13,9 @@
               <th>Location</th>
               <th>Item</th>
               <th>Quantity</th>
-              <th>Actions</th>
+              {% if request.user.profile.can_store_item or request.user.profile.can_pick_item %}
+                <th>Actions</th>
+              {% endif %}
             </tr>
           </thead>
           <tbody>
@@ -23,10 +25,16 @@
                 <td>{{ inventory.location.name }}</td>
                 <td>{{ inventory.item.name }}</td>
                 <td>{{ inventory.quantity }}</td>
-                <td class="action-section">
-                  <a href="{% url 'inventory_store' inventory.pk %}">Store</a>
-                  <a href="{% url 'inventory_pick' inventory.pk %}">Pick</a>
-                </td>
+                {% if request.user.profile.can_store_item or request.user.profile.can_pick_item %}
+                  <td class="action-section">
+                    {% if request.user.profile.can_store_item %}
+                      <a href="{% url 'inventory_store' inventory.pk %}">Store</a>
+                    {% endif %}
+                    {% if request.user.profile.can_pick_item %}
+                      <a href="{% url 'inventory_pick' inventory.pk %}">Pick</a>
+                    {% endif %}
+                  </td>
+                {% endif %}
               </tr>
             {% endfor %}
           </tbody>
@@ -36,9 +44,11 @@
       <p class="not-found">No inventory found.</p>
     {% endif %}
 
-    <p class="inventory-add">
-      <a class="btn btn-primary" href="{% url 'inventory_create' %}">Store New Inventory</a>
-    </p>
+    {% if request.user.profile.can_store_item %}
+      <p class="inventory-add">
+        <a class="btn btn-primary" href="{% url 'inventory_create' %}">Store New Inventory</a>
+      </p>
+    {% endif %}
 
     {% if is_paginated %}
       <nav class="inventory-pagination">

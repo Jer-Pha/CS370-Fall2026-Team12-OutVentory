@@ -10,17 +10,25 @@
           <thead>
             <tr>
               <th>Name</th>
-              <th>Actions</th>
+              {% if request.user.profile.can_edit_item or request.user.profile.can_delete_item %}
+                <th>Actions</th>
+              {% endif %}
             </tr>
           </thead>
           <tbody>
             {% for item in items %}
               <tr>
                 <td>{{ item.name }}</td>
-                <td class="action-section">
-                  <a href="{% url 'item_update' item.pk %}">Edit</a>
-                  <a class="delete-link" href="{% url 'item_delete' item.pk %}">Delete</a>
-                </td>
+                {% if request.user.profile.can_edit_item or request.user.profile.can_delete_item %}
+                  <td class="action-section">
+                    {% if request.user.profile.can_edit_item %}
+                      <a href="{% url 'item_update' item.pk %}">Edit</a>
+                    {% endif %}
+                    {% if request.user.profile.can_delete_item %}
+                      <a class="delete-link" href="{% url 'item_delete' item.pk %}">Delete</a>
+                    {% endif %}
+                  </td>
+                {% endif %}
               </tr>
             {% endfor %}
           </tbody>
@@ -30,9 +38,11 @@
       <p class="not-found">No items found</p>
     {% endif %}
 
-    <p class="item-add">
-      <a class="btn btn-primary" href="{% url 'item_create' %}">Add New Item</a>
-    </p>
+    {% if request.user.profile.can_create_item %}
+      <p class="item-add">
+        <a class="btn btn-primary" href="{% url 'item_create' %}">Add New Item</a>
+      </p>
+    {% endif %}
 
     {% if is_paginated %}
       <nav class="item-pagination">

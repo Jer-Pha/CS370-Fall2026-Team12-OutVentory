@@ -11,7 +11,9 @@
             <tr>
               <th>Building</th>
               <th>Name</th>
-              <th>Actions</th>
+              {% if request.user.profile.can_edit_location or request.user.profile.can_delete_location %}
+                <th>Actions</th>
+              {% endif %}
             </tr>
           </thead>
           <tbody>
@@ -19,10 +21,16 @@
               <tr>
                 <td>{{ location.building.name }}</td>
                 <td>{{ location.name }}</td>
-                <td class="action-section">
-                  <a href="{% url 'location_update' location.pk %}">Edit</a>
-                  <a class="delete-link" href="{% url 'location_delete' location.pk %}">Delete</a>
-                </td>
+                {% if request.user.profile.can_edit_location %}
+                  <td class="action-section">
+                    {% if request.user.profile.can_edit_location or request.user.profile.can_delete_location %}
+                      <a href="{% url 'location_update' location.pk %}">Edit</a>
+                    {% endif %}
+                    {% if request.user.profile.can_delete_location %}
+                      <a class="delete-link" href="{% url 'location_delete' location.pk %}">Delete</a>
+                    {% endif %}
+                  </td>
+                {% endif %}
               </tr>
             {% endfor %}
           </tbody>
@@ -32,9 +40,11 @@
       <p class="location-empty">No locations found.</p>
     {% endif %}
 
-    <p class="location-add">
-      <a class="btn btn-primary" href="{% url 'location_create' %}">Add New Location</a>
-    </p>
+    {% if request.user.profile.can_create_location %}
+      <p class="location-add">
+        <a class="btn btn-primary" href="{% url 'location_create' %}">Add New Location</a>
+      </p>
+    {% endif %}
 
     {% if is_paginated %}
       <nav class="location-pagination">
