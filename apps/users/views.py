@@ -52,7 +52,6 @@ class ManageEmployeePermissionsView(
         return (
             super()
             .get_queryset()
-            # .exclude(user=self.request.user)
             .order_by("-is_owner", "-is_admin", "last_name", "first_name")
         )
 

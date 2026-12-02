@@ -160,7 +160,12 @@ class LocationListView(LocationBaseView, ListView):
     template_name = "inventory/locations/location_list.html"
 
     def get_queryset(self):
-        return super().get_queryset().select_related("building")
+        return (
+            super()
+            .get_queryset()
+            .select_related("building")
+            .order_by("building__name", "name")
+        )
 
 
 class LocationCreateView(LocationBaseView, CreateView):
