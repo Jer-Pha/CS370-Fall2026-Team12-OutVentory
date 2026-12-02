@@ -83,7 +83,7 @@
 .building-table a.delete-link {
   margin-left: 1rem;
   padding-left: 1rem;
-  border-left: 1.5px solid black;
+  border-left: 1.5px solid #d1d5db;
 }
 
 .building-table a.delete-link:hover,

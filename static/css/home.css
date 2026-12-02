@@ -204,7 +204,9 @@ a.feature-link:hover {
   color: var(--muted);
  }
 
-table {
+/* Ensure Action columns are equal on all tables */
+
+table:has(.action-section) {
   width: 100%;
   table-layout: fixed;
 }

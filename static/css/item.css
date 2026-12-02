@@ -47,11 +47,11 @@
   border-bottom: none;
 }
 
-/* .item-table .action-section {
+.item-table .action-section {
   width: 1%;
   white-space: nowrap;
   text-align: right;
-} */
+}
 
 /* Links */
 .item-table a,
