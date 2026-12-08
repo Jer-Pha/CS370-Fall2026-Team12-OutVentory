@@ -28,6 +28,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
 ]
 
+# Note: removed Django Debug Toolbar for demo purposes.
 # if settings.DEBUG and not settings.TESTING:
 #     from debug_toolbar.toolbar import debug_toolbar_urls
 
