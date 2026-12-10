@@ -1,0 +1,43 @@
+Date: Sept 28, 2026
+Attendees: Oscar, Josh, Jeremy
+Notes: Discussed user stories, project backlog, and class/object structure
+
+Date: October 5, 2026
+Attendees: Oscar, Josh, Jeremy
+Notes: Discussed UML design and User class details
+
+Date: October 12, 2026
+Attendees: Oscar, Josh, Jeremy
+Notes: Discussed requirements, key users, and set goals for the project build before the first team meeting (Oct. 20)
+
+Date: October 19, 2026
+Attendees: Oscar, Josh, Jeremy
+Notes: Discussed primary use cases and reviewed the current build ahead of the meeting
+
+Date: October 26, 2026
+Attendees: Oscar, Josh, Jeremy
+Notes: Discussed design architecture and settled on layered architecture
+
+Date: November 2, 2026
+Attendees: Oscar, Josh, Jeremy
+Notes: Discussed sequence diagrams, flow of data between layers, and set goals for the project build before the second team meeting (Nov. 12)
+
+Date: November 9, 2026
+Attendees: Oscar, Josh, Jeremy
+Notes: Discussed system design patterns, identified MVC and DAO patterns, and reviewed the current build ahead of the meeting
+
+Date: November 16, 2026
+Attendees: Oscar, Josh, Jeremy
+Notes: Discussed each primary use case in detail and compiled the first draft of the SDS
+
+Date: November 23, 2026
+Attendees: Oscar, Josh, Jeremy
+Notes: Reviewed the current build and discussed plans for what needs to be accomplished during the Thanksgiving break
+
+Date: November 30, 2026
+Attendees: Oscar, Josh, Jeremy
+Notes: Reviewed the current build and discussed plans for the presentation (Dec. 3)
+
+Date: December 2, 2026
+Attendees: Oscar, Josh, Jeremy
+Notes: Reviewed the final build and practiced the presentation
