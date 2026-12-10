@@ -1,0 +1,31 @@
+ADR-001:  System Platform, Language, and Framework
+
+Status: Accepted
+September 30, 2026
+CS 370 Fall 2026 Team #12
+
+Context: We are building an inventory management application for our semester project. Our original plan was to build an Android app in Kotlin. Due to our team’s lack of knowledge of Android development and the context language, we are considering a web app with a Python back end that utilizes the Django framework.
+
+Android (Kotlin):
+  - Strengths:
+    - Modern solution that can be used by small businesses on dedicated devices
+    - Can be hosted in the Google Play Store and shared with classmates during the presentation
+    - Wow factor
+  - Limitations:
+    - Only one team member has worked on Android apps and this was in Java, not Kotlin
+    - The timeline for the project is one semester, with a strict deadline. This can be a hard deadline to hit with the added requirement for everyone on the team to learn a new language (Kotlin), design framework (Jetpack Compose), and IDE ecosystem (Android Studio)
+
+Web App (Django):
+  - Strengths:
+    - Django's ORM and class-based views simplify database integration
+    - One team member has several completed projects in Django
+    - All team members have some experience with Python, HTML, CSS, or JavaScript
+  - Limitations:
+    - Less impactful to small businesses, as mobile browsers aren't as easy to use as native apps
+    - Hosting is more complicated
+    - Database setup can be clunky
+    - Not as interesting (no wow factor)
+
+Decision: use Django to build a web app that is running on localhost and utilizes SQLite for the database.
+
+Consequences: the team is confident in their ability to deliver a functional web app by the end-of-semester deadline. Since the team does not need to learn a new language, this gives more time to develop additional features and a modern front end.
